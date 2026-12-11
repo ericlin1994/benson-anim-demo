@@ -49,7 +49,7 @@
   #glass { position:absolute; inset:0; width:100%; height:100%; display:block; z-index:0; opacity:0; transition: opacity 1.2s ease; touch-action: pan-y; }
   html.glass-on #glass { opacity:1; }
   .hero-shade { position:absolute; inset:0; z-index:1; pointer-events:none;
-    background: radial-gradient(60% 50% at 50% 58%, rgba(6,19,31,.78), rgba(6,19,31,.35) 60%, rgba(6,19,31,0) 100%),
+    background: radial-gradient(62% 52% at 50% 60%, rgba(6,19,31,.86), rgba(6,19,31,.5) 60%, rgba(6,19,31,0) 100%),
                 linear-gradient(to bottom, rgba(6,19,31,.35), transparent 22%, transparent 70%, rgba(6,19,31,.55)); }
 
   /* 靜態玻璃（僅 no-glass 顯示） */
@@ -60,9 +60,9 @@
     backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   html.no-glass .pane { display:block; }
   html.no-glass #glass { display:none; }
-  .pane.l { left:-14%; top:18%; width:38%; max-width:300px; aspect-ratio: 1.5/2.8; transform: rotate(-4deg); }
-  .pane.r { right:-14%; top:26%; width:38%; max-width:300px; aspect-ratio: 1.5/2.8; transform: rotate(5deg); }
-  @media (min-width: 900px) { .pane.l { left:12%; } .pane.r { right:12%; } }
+  .pane.l { left:-6%; top:20%; width:38%; max-width:300px; aspect-ratio: 1.5/2.8; transform: rotate(-4deg); }
+  .pane.r { right:-6%; top:20%; width:38%; max-width:300px; aspect-ratio: 1.5/2.8; transform: rotate(4deg); }
+  @media (min-width: 900px) { .pane.l { left:22%; } .pane.r { right:22%; } }
 
   .hero-inner { position:relative; z-index:2; min-height:100vh; min-height:100svh; display:flex; flex-direction:column;
     align-items:center; padding: max(18px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom)); }
@@ -83,7 +83,7 @@
   .photo.noimg img { display:none; }
 
   .name { margin:20px 0 0; font-family:'Noto Serif TC',serif; font-weight:700; font-size: clamp(1.5rem, 6.4vw, 2.1rem); letter-spacing:.06em; text-shadow: 0 1px 2px rgba(6,19,31,.9), 0 2px 18px rgba(6,19,31,.95), 0 0 36px rgba(6,19,31,.8); }
-  .role { margin:6px 0 0; color: var(--copper); font-size: clamp(.9rem, 3.6vw, 1.05rem); letter-spacing:.14em; text-shadow: 0 1px 2px rgba(6,19,31,.95), 0 2px 14px rgba(6,19,31,.95), 0 0 30px rgba(6,19,31,.85); }
+  .role { margin:6px 0 0; color: var(--copper); font-size: clamp(.9rem, 3.6vw, 1.05rem); letter-spacing:.14em; font-weight:500; text-shadow: 0 1px 2px rgba(6,19,31,1), 0 0 8px rgba(6,19,31,.95), 0 2px 16px rgba(6,19,31,.95), 0 0 32px rgba(6,19,31,.9); }
   .rule { width:44px; height:1px; background: var(--copper); margin:18px auto; opacity:.8; }
   .tagline { margin:0; font-family:'Noto Serif TC',serif; font-weight:500; line-height:1.5; letter-spacing:.06em;
     font-size: clamp(1.3rem, 5.8vw, 2.4rem); text-shadow: 0 1px 2px rgba(6,19,31,.9), 0 2px 24px rgba(6,19,31,.95), 0 0 40px rgba(6,19,31,.8); }
@@ -261,14 +261,6 @@ async function start() {
   );
   backdrop.position.z = -4; scene.add(backdrop);
 
-  /* 光條（玻璃後方的細亮線 → 邊緣折射出淡淡色散）*/
-  const stripMats = [
-    new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }),
-    new THREE.MeshBasicMaterial({ color: 0xe6c887, toneMapped: false })
-  ];
-  const stripGeo = new THREE.PlaneGeometry(1, 1);
-  const strips = [];
-
   /* ── 玻璃板 ── */
   const coarse = window.matchMedia('(pointer: coarse)').matches;
   const PW = 1.5, PH = 2.8, SX = coarse ? 36 : 56, SY = coarse ? 66 : 100;
@@ -308,8 +300,7 @@ async function start() {
   const panels = [];
   const defs = [
     { side: -1, k: 1.0,  ph: 0.0, big: true },
-    { side:  1, k: 1.0,  ph: 2.1, big: true },
-    { side:  1, k: 0.5,  ph: 4.2, big: false }
+    { side:  1, k: 1.0,  ph: 0.0, big: true }
   ];
   for (const d of defs) {
     const geo = new THREE.PlaneGeometry(PW, PH, SX, SY);
@@ -324,8 +315,7 @@ async function start() {
       const b = new THREE.Mesh(barGeos[g], edgeGlass); b.position.set(bx, by, 0); mesh.add(b);
     });
     const pivot = new THREE.Group(); pivot.add(mesh); scene.add(pivot);
-    const sa = stripMats.map((m, i) => { const s = new THREE.Mesh(stripGeo, m); s.position.z = -1.6; scene.add(s); strips.push(s); return s; });
-    panels.push({ ...d, geo, base, mesh, pivot, ripples: [], strips: sa, bx: 0, by: 0, bz: 0, s: 1 });
+    panels.push({ ...d, geo, base, mesh, pivot, ripples: [], bx: 0, by: 0, bz: 0, s: 1 });
   }
 
   /* ── 粒子（≤200）── */
@@ -336,7 +326,7 @@ async function start() {
   const pts = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xC9A86A, size: 0.045, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }));
   scene.add(pts);
 
-  /* ── 版面：玻璃放在人物左右兩側 ── */
+  /* ── 版面：兩片等大玻璃左右對稱，放在人像後方偏中央（人像為 DOM、疊在 canvas 之上，臉不會被擋）── */
   let halfW = 4, halfH = 3;
   function layout() {
     const w = hero.clientWidth, h = hero.clientHeight;
@@ -346,22 +336,16 @@ async function start() {
     halfW = halfH * camera.aspect;
     backdrop.scale.set(halfW * 2 * 1.9 + 2, halfH * 2 * 1.9 + 2, 1);
     const portrait = camera.aspect <= 1;
-    const s = portrait ? Math.min(halfH * 2 * 0.38 / PH, halfW * 0.62 / PW) : Math.min(halfH * 2 * 0.74 / PH, halfW * 0.40 / PW);
+    /* 高度上限留餘裕（轉動／浮動／透視後上下緣仍在畫面內，不被裁） */
+    const s = portrait ? Math.min(halfH * 2 * 0.62 / PH, halfW * 0.95 / PW) : Math.min(halfH * 2 * 0.76 / PH, halfW * 0.50 / PW);
     for (const p of panels) {
       p.s = s * p.k;
       p.mesh.scale.setScalar(p.s);
-      const pw = PW * p.s;
-      let x = portrait ? halfW - pw * 0.42 : halfW * 0.72;
-      p.pivot.visible = !(portrait && !p.big);
-      if (!p.big) x = x * 1.08;
+      const x = portrait ? halfW * 0.50 : halfW * 0.40;
       p.bx = p.side * x;
-      p.by = portrait ? halfH * (p.side < 0 ? 0.50 : 0.40) : (p.big ? (p.side < 0 ? halfH * 0.10 : -halfH * 0.04) : -halfH * 0.50);
-      p.bz = p.big ? 0 : 0.9;
+      p.by = halfH * (portrait ? 0.06 : 0.02);
+      p.bz = 0;
       p.pivot.position.set(p.bx, p.by, p.bz);
-      p.strips[0].scale.set(0.05 * p.s + 0.012, PH * p.s * 1.5, 1);
-      p.strips[1].scale.set(0.03 * p.s + 0.01, PH * p.s * 1.5, 1);
-      p.strips[0].position.x = p.bx - pw * 0.22; p.strips[0].position.y = p.by;
-      p.strips[1].position.x = p.bx + pw * 0.26; p.strips[1].position.y = p.by;
     }
   }
   layout();
@@ -488,11 +472,10 @@ async function start() {
       p.pivot.rotation.y = p.side * -0.22 + Math.sin(sway) * 0.09 + mouse.cx * 0.16 + drag.ry;
       p.pivot.rotation.x = Math.sin(sway * 0.8 + 1) * 0.05 - mouse.cy * 0.10 + drag.rx;
       p.pivot.rotation.z = p.side * 0.04 + Math.sin(sway * 0.6) * 0.02;
-      const depth = p.big ? 1 : 1.6;
+      const depth = 1;
       p.pivot.position.set(p.bx + mouse.cx * 0.18 * depth, p.by + Math.sin(sway * 0.9) * 0.12 + -mouse.cy * 0.10 * depth, p.bz);
       updatePanel(p, time, true);
     });
-    strips.forEach((s, i) => { s.position.y += Math.sin(time * 0.3 + i) * 0.0008; });
     pts.rotation.y = Math.sin(time * 0.05) * 0.06;
     pts.position.x = -mouse.cx * 0.12; pts.position.y = mouse.cy * 0.08;
     camera.position.x = mouse.cx * 0.15; camera.position.y = -mouse.cy * 0.10; camera.lookAt(0, 0, 0);
@@ -522,8 +505,8 @@ async function start() {
   function dispose() {
     disposed = true; pause();
     panels.forEach(p => p.geo.dispose());
-    [glassMat, edgeGlass, edgeMat, fringeMat, fringeTex, ...stripMats, backdrop.material, pts.material].forEach(m => m.dispose());
-    barGeos.forEach(g => g.dispose()); fringeGeo.dispose(); stripGeo.dispose(); backdrop.geometry.dispose(); backdrop.material.map.dispose(); pg.dispose();
+    [glassMat, edgeGlass, edgeMat, fringeMat, fringeTex, backdrop.material, pts.material].forEach(m => m.dispose());
+    barGeos.forEach(g => g.dispose()); fringeGeo.dispose(); backdrop.geometry.dispose(); backdrop.material.map.dispose(); pg.dispose();
     envTex.dispose(); pmrem.dispose(); renderer.dispose();
   }
   window.addEventListener('pagehide', dispose);
