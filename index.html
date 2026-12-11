@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
@@ -443,6 +443,58 @@
   if(raw.indexOf('share=1') !== -1) document.documentElement.className = 'share-mode share-wait';
 })();
 </script>
+<style id="pro-css">
+  /* ===== PRO-A 玻璃折射背景（canvas 只在 JS 確認可用時才建立）===== */
+  .hero>*{position:relative;z-index:1}
+  .hero>canvas#glassBg{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+
+  /* ===== PRO-B/C 一塊玻璃的旅程：預設＝靜態堆疊（無 JS／減少動態時內容全可見）===== */
+  #journey{position:relative;margin:0 0 6px}
+  #journey .j-track{position:relative}
+  #journey .j-stage{position:relative}
+  #journey .j-bgs,#journey .j-mask,#journey .j-dots{display:none}
+  #journey .j-copy{position:relative}
+  #journey .j-seg{margin:0 20px 18px;background:var(--navy);color:#F3EDE1;border-radius:var(--radius);overflow:hidden;text-align:center;padding-bottom:22px}
+  #journey .j-pic{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#1E2838}
+  #journey .j-icon{display:block;width:72px;height:72px;margin:18px auto 6px;fill:none;stroke:var(--gold-2);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(196,131,90,.55))}
+  #journey .j-icon .dr{stroke-dasharray:1 2;stroke-dashoffset:0}
+  #journey .j-seg h3{margin:0 0 6px;font-size:26px;font-weight:800;letter-spacing:.08em;color:#fff}
+  #journey .j-seg p{margin:0 auto;padding:0 22px;max-width:320px;font-size:15px;line-height:1.8;color:#E8E1D2}
+
+  /* 啟用（JS 確認可動）：400vh 容器 + sticky 舞台 */
+  html.jfx #journey .j-track{height:400vh}
+  html.jfx #journey .j-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0F1B33}
+  html.jfx #journey .j-bgs,html.jfx #journey .j-mask{display:block;position:absolute;left:0;top:0;width:100%;height:100%}
+  html.jfx #journey .j-bg{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;transition:opacity .9s ease}
+  html.jfx #journey .j-bg.on{opacity:1}
+  html.jfx #journey .j-bg img{display:block;width:100%;height:100%;object-fit:cover}
+  html.jfx #journey .j-mask{background:rgba(15,27,51,.72)}
+  html.jfx #journey .j-copy{position:absolute;left:0;top:0;width:100%;height:100%}
+  html.jfx #journey .j-seg{position:absolute;left:24px;right:56px;top:50%;margin:0;padding:18px 14px 20px;box-sizing:border-box;
+        background:linear-gradient(to top,rgba(15,27,51,.88),rgba(15,27,51,.55) 60%,rgba(15,27,51,.35));
+        -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:18px;overflow:visible;
+        opacity:0;transform:translateY(-44%);transition:opacity .5s ease,transform .6s ease;pointer-events:none}
+  #journey .j-seg h3,#journey .j-seg p{text-shadow:0 1px 10px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.6)}
+  #journey .j-seg p{font-size:17px}
+  html.jfx #journey .j-seg.on{opacity:1;transform:translateY(-50%)}
+  html.jfx #journey .j-pic{display:none}
+  html.jfx #journey .j-icon{width:92px;height:92px;margin:0 auto 14px}
+  html.jfx #journey .j-icon .dr{stroke-dashoffset:1.05;transition:stroke-dashoffset .25s ease}
+  html.jfx #journey .j-seg.on .j-icon .dr{stroke-dashoffset:0;transition:stroke-dashoffset 1.2s ease var(--dl,0s)}
+  html.jfx #journey .j-seg h3{font-size:30px}
+  html.jfx #journey .j-dots{display:flex;flex-direction:column;gap:14px;position:absolute;right:18px;top:50%;transform:translateY(-50%);z-index:2}
+  html.jfx #journey .j-dots i{display:block;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);transition:opacity .3s ease,transform .3s ease;opacity:.6}
+  html.jfx #journey .j-dots i.on{background:var(--gold-2);opacity:1;transform:scale(1.5)}
+
+  @media (prefers-reduced-motion:reduce){
+    #journey .j-track{height:auto!important}
+    #journey .j-stage{position:relative!important;height:auto!important;overflow:visible!important}
+    #journey .j-bgs,#journey .j-mask,#journey .j-dots{display:none!important}
+    #journey .j-seg{position:relative!important;opacity:1!important;transform:none!important;transition:none!important}
+    #journey .j-icon .dr{stroke-dashoffset:0!important;transition:none!important}
+    #glassBg{display:none!important}
+  }
+</style>
 </head>
 <body>
 <script>
@@ -708,6 +760,74 @@
   </div>
 
   <!-- ═══════════ 工序（互動敘事）═══════════ -->
+  <!-- ═══════════ PRO-B 一塊玻璃的旅程 ═══════════ -->
+  <section id="journey" aria-label="一塊玻璃的旅程">
+    <div class="sec-title">玻璃｜<em>一塊玻璃的旅程</em></div>
+    <div class="j-track">
+      <div class="j-stage">
+        <div class="j-bgs" aria-hidden="true">
+          <div class="j-bg on"><img src="gallery1.jpg" alt="" decoding="async" onerror="this.style.display='none'"></div>
+          <div class="j-bg"><img src="gallery3.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
+          <div class="j-bg"><img src="gallery5.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
+          <div class="j-bg"><img src="gallery7.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
+        </div>
+        <div class="j-mask" aria-hidden="true"></div>
+        <div class="j-copy">
+          <div class="j-seg">
+            <img class="j-pic" src="gallery1.jpg" alt="作品1" loading="lazy" decoding="async" onerror="this.style.display='none'">
+            <svg class="j-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path class="dr" pathLength="1" d="M32 8 L38 19 H26 Z"/>
+              <path class="dr" pathLength="1" style="--dl:.1s" d="M25 22 L31 33 H19 Z"/>
+              <path class="dr" pathLength="1" style="--dl:.15s" d="M39 22 L45 33 H33 Z"/>
+              <path class="dr" pathLength="1" style="--dl:.25s" d="M18 36 L24 47 H12 Z"/>
+              <path class="dr" pathLength="1" style="--dl:.3s" d="M32 36 L38 47 H26 Z"/>
+              <path class="dr" pathLength="1" style="--dl:.35s" d="M46 36 L52 47 H40 Z"/>
+              <circle class="dr" pathLength="1" style="--dl:.6s" cx="20" cy="54" r="1.2"/>
+              <circle class="dr" pathLength="1" style="--dl:.7s" cx="32" cy="57" r="1.2"/>
+              <circle class="dr" pathLength="1" style="--dl:.8s" cx="44" cy="54" r="1.2"/>
+            </svg>
+            <h3>從一片砂開始</h3>
+            <p>石英砂與回收玻璃，是所有故事的起點。</p>
+          </div>
+          <div class="j-seg">
+            <img class="j-pic" src="gallery3.jpg" alt="作品3" loading="lazy" decoding="async" onerror="this.style.display='none'">
+            <svg class="j-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path class="dr" pathLength="1" d="M32 6 C34 16 46 22 46 38 C46 48 40 56 32 56 C24 56 18 48 18 38 C18 31 22 26 25 22 C26 28 29 30 31 30 C31 22 29 14 32 6 Z"/>
+              <path class="dr" pathLength="1" style="--dl:.4s" d="M32 56 C27 56 25 51 26 46 C27 41 31 38 32 34 C34 39 38 42 38 48 C38 53 36 56 32 56 Z"/>
+              <path class="dr" pathLength="1" style="--dl:.7s" d="M14 59 H50"/>
+            </svg>
+            <h3>在火裡成形</h3>
+            <p>超過千度的熔爐，讓材料重新獲得流動的自由。</p>
+          </div>
+          <div class="j-seg">
+            <img class="j-pic" src="gallery5.jpg" alt="作品5" loading="lazy" decoding="async" onerror="this.style.display='none'">
+            <svg class="j-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path class="dr" pathLength="1" d="M8 24 H56 V54 H8 Z"/>
+              <path class="dr" pathLength="1" style="--dl:.4s" d="M8 40 H36"/>
+              <circle class="dr" pathLength="1" style="--dl:.7s" cx="38" cy="40" r="3"/>
+              <path class="dr" pathLength="1" style="--dl:.8s" d="M40.5 37.5 L47 12 L53 14 L46.5 39.5"/>
+            </svg>
+            <h3>在手上定形</h3>
+            <p>切割、雕刻、鑲嵌——誤差以毫米計的工藝。</p>
+          </div>
+          <div class="j-seg">
+            <img class="j-pic" src="gallery7.jpg" alt="作品7" loading="lazy" decoding="async" onerror="this.style.display='none'">
+            <svg class="j-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path class="dr" pathLength="1" d="M30 14 L48 46 H12 Z"/>
+              <path class="dr" pathLength="1" style="--dl:.5s" d="M2 26 L21 31 L43 38"/>
+              <path class="dr" pathLength="1" style="--dl:.8s" d="M43 38 L62 30"/>
+              <path class="dr" pathLength="1" style="--dl:.9s" d="M43 38 L62 39"/>
+              <path class="dr" pathLength="1" style="--dl:1s" d="M43 38 L62 48"/>
+            </svg>
+            <h3>在你眼前發光</h3>
+            <p>裝上的那一刻，光才真正開始工作。</p>
+          </div>
+        </div>
+        <div class="j-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </section>
+
   <div class="sec-title">工序｜<em>從一張圖，到一面牆</em></div>
   <div id="process">
     <div class="p-line" aria-hidden="true"></div>
@@ -2268,5 +2388,103 @@ bindRail();
   }catch(e){ document.documentElement.classList.remove('pfx'); }
 })();
 </script>
-</body>
+<script>
+/* PRO-A 玻璃折射背景：任何一步失敗 → 完全不建立 canvas，hero 維持 CSS 靜態漸層 */
+(function(){
+  try{
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var hero=document.querySelector('header.hero'); if(!hero) return;
+    var cv=document.createElement('canvas'); cv.id='glassBg'; cv.setAttribute('aria-hidden','true');
+    var gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});
+    if(!gl) return;
+    var lose=gl.getExtension('WEBGL_lose_context');
+    function bail(){ try{ if(lose) lose.loseContext(); }catch(e){} }
+    if(!lose){ return; }
+    function sh(type,src){ var s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s);
+      if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) return null; return s; }
+    var vs=sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}');
+    var fs=sh(gl.FRAGMENT_SHADER,[
+      '#ifdef GL_FRAGMENT_PRECISION_HIGH','precision highp float;','#else','precision mediump float;','#endif',
+      'uniform vec2 res;uniform vec3 ph;',
+      'void main(){',
+      ' vec2 uv=gl_FragCoord.xy/res;',
+      ' vec2 p=vec2(uv.x*res.x/res.y,uv.y);',
+      ' vec3 col=mix(vec3(.0588,.1059,.2),vec3(.1451,.1882,.2627),clamp(uv.y*.85+(1.-uv.x)*.25,0.,1.));',
+      ' float a=sin(p.x*3.2+p.y*2.1+ph.x);',
+      ' a+=.6*sin(p.x*5.1-p.y*3.6+ph.y);',
+      ' a+=.35*sin((p.x+p.y)*7.3+ph.z+sin(p.y*4.0+ph.x));',
+      ' float n=a/1.95*.5+.5;',
+      ' float band=smoothstep(.62,.96,n);',
+      ' float glow=smoothstep(.3,.9,n);',
+      ' float streak=pow(abs(sin((p.x*.8+p.y*.55)*38.+ph.y*2.)),24.)*band;',
+      ' vec3 gold=mix(vec3(.7686,.5137,.3529),vec3(.8745,.6549,.4863),smoothstep(.4,1.,n));',
+      ' col+=gold*(band*.15+glow*.05+streak*.07);',
+      ' gl_FragColor=vec4(col,1.);',
+      '}'].join('\n'));
+    if(!vs||!fs){ bail(); return; }
+    var pr=gl.createProgram(); gl.attachShader(pr,vs); gl.attachShader(pr,fs); gl.linkProgram(pr);
+    if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){ bail(); return; }
+    gl.useProgram(pr);
+    var buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    var loc=gl.getAttribLocation(pr,'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    var uRes=gl.getUniformLocation(pr,'res'), uPh=gl.getUniformLocation(pr,'ph');
+    hero.insertBefore(cv,hero.firstChild);
+
+    var SCALE=.6, TAU=Math.PI*2, last=0, running=false, vis=true, t0=performance.now();
+    function size(){
+      var w=Math.max(2,Math.round(hero.clientWidth*SCALE)), h=Math.max(2,Math.round(hero.clientHeight*SCALE));
+      if(cv.width!==w||cv.height!==h){ cv.width=w; cv.height=h; gl.viewport(0,0,w,h); }
+    }
+    function draw(now){
+      var t=(now-t0)/1000;
+      gl.uniform2f(uRes,cv.width,cv.height);
+      /* 0.03 / 0.045 / 0.06 Hz；相位先對 2π 取餘，避免 mediump 精度問題 */
+      gl.uniform3f(uPh,(TAU*.03*t)%TAU,(TAU*.045*t)%TAU,(TAU*.06*t)%TAU);
+      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    }
+    function frame(now){
+      running=false;
+      if(document.hidden||!vis) return;
+      if(now-last>=33){ last=now; draw(now); }
+      running=true; requestAnimationFrame(frame);
+    }
+    function start(){ if(!running&&!document.hidden&&vis){ running=true; requestAnimationFrame(frame); } }
+    size(); draw(performance.now()); start();
+    document.addEventListener('visibilitychange',start);
+    var rz=false;
+    function onResize(){ if(rz) return; rz=true; requestAnimationFrame(function(){ rz=false; size(); draw(performance.now()); }); }
+    if(window.ResizeObserver) new ResizeObserver(onResize).observe(hero); else addEventListener('resize',onResize);
+    if(window.IntersectionObserver) new IntersectionObserver(function(es){ vis=es[0].isIntersecting; if(vis) start(); }).observe(hero);
+    cv.addEventListener('webglcontextlost',function(e){ e.preventDefault(); vis=false; if(cv.parentNode) cv.parentNode.removeChild(cv); });
+  }catch(e){ var c=document.getElementById('glassBg'); if(c&&c.parentNode) c.parentNode.removeChild(c); }
+})();
+
+/* PRO-B/C 旅程捲動：scroll + rAF 節流；減少動態時不啟用（維持靜態堆疊） */
+(function(){
+  var j=document.getElementById('journey'); if(!j) return;
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var track=j.querySelector('.j-track'), segs=j.querySelectorAll('.j-seg'), bgs=j.querySelectorAll('.j-bg'), dots=j.querySelectorAll('.j-dots i');
+  document.documentElement.classList.add('jfx');
+  var cur=-2, busy=false;
+  function set(i,bi){
+    if(i===cur) return; cur=i;
+    for(var k=0;k<segs.length;k++){ segs[k].classList.toggle('on',k===i); dots[k].classList.toggle('on',k===i); }
+    for(var m=0;m<bgs.length;m++) bgs[m].classList.toggle('on',m===bi);
+  }
+  function update(){
+    busy=false;
+    var r=track.getBoundingClientRect(), vh=window.innerHeight, total=r.height-vh;
+    var p=total>0?Math.min(1,Math.max(0,-r.top/total)):0;
+    var i=Math.min(3,Math.floor(p*4));
+    var inView=r.top<vh*.4 && r.bottom>vh*.6;
+    set(inView?i:-1,i);
+    /* 讓 cur 對應 (段,是否可見) 兩種狀態都能更新背景 */
+    for(var m=0;m<bgs.length;m++) bgs[m].classList.toggle('on',m===i);
+  }
+  function req(){ if(!busy){ busy=true; requestAnimationFrame(update); } }
+  addEventListener('scroll',req,{passive:true}); addEventListener('resize',req);
+  update();
+})();
+</script></body>
 </html>
