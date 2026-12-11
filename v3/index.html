@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>李柏融 Benson Lee｜友泰京玻璃工程　執行長</title>
+<meta name="description" content="讓藝術融入玻璃，讓隔熱成為空間美學">
+<meta name="theme-color" content="#0A1F33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<script>
+  /* 保險：3 秒內 3D 沒就緒 → 靜態漸層版 */
+  window.__glassReady = false;
+  setTimeout(function () {
+    if (!window.__glassReady) document.documentElement.classList.add('no-glass');
+  }, 3000);
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+  :root { --navy:#0A1F33; --navy-2:#06131f; --copper:#C9A86A; --ink:#fff; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html, body { margin:0; background: var(--navy-2); color: var(--ink); overflow-x: clip; max-width: 100%; }
+  body { font-family: 'Noto Sans TC', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .serif { font-family: 'Noto Serif TC', 'Noto Sans TC', serif; }
+
+  /* ───── Hero ───── */
+  .hero {
+    position: relative; min-height: 100vh; min-height: 100svh; width: 100%;
+    overflow: hidden; isolation: isolate;
+    background:
+      radial-gradient(60% 45% at 18% 22%, rgba(201,168,106,.22), transparent 70%),
+      radial-gradient(55% 45% at 85% 78%, rgba(90,150,200,.20), transparent 70%),
+      linear-gradient(170deg, #0f2d4a 0%, var(--navy) 45%, var(--navy-2) 100%);
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #glass { position:absolute; inset:0; width:100%; height:100%; display:block; z-index:0; opacity:0; transition: opacity 1.2s ease; touch-action: pan-y; }
+  html.glass-on #glass { opacity:1; }
+  .hero-shade { position:absolute; inset:0; z-index:1; pointer-events:none;
+    background: radial-gradient(60% 50% at 50% 58%, rgba(6,19,31,.78), rgba(6,19,31,.35) 60%, rgba(6,19,31,0) 100%),
+                linear-gradient(to bottom, rgba(6,19,31,.35), transparent 22%, transparent 70%, rgba(6,19,31,.55)); }
+
+  /* 靜態玻璃（僅 no-glass 顯示） */
+  .pane { display:none; position:absolute; z-index:0; border-radius:6px;
+    background: linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.03) 45%, rgba(201,168,106,.14));
+    border: 1px solid rgba(201,168,106,.35);
+    box-shadow: inset 0 0 40px rgba(255,255,255,.06), 0 20px 60px rgba(0,0,0,.35);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  html.no-glass .pane { display:block; }
+  html.no-glass #glass { display:none; }
+  .pane.l { left:-14%; top:18%; width:38%; max-width:300px; aspect-ratio: 1.5/2.8; transform: rotate(-4deg); }
+  .pane.r { right:-14%; top:26%; width:38%; max-width:300px; aspect-ratio: 1.5/2.8; transform: rotate(5deg); }
+  @media (min-width: 900px) { .pane.l { left:12%; } .pane.r { right:12%; } }
+
+  .hero-inner { position:relative; z-index:2; min-height:100vh; min-height:100svh; display:flex; flex-direction:column;
+    align-items:center; padding: max(18px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom)); }
+  .brand { width:100%; max-width:1100px; display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+  .brand b { font-weight:500; letter-spacing:.2em; font-size:.95rem; }
+  .brand span { font-size:.68rem; letter-spacing:.32em; color: var(--copper); }
+  .hero-main { flex:1; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:0; padding-top:14px; }
+
+  .hero-main::before { content:''; position:absolute; left:50%; top:46%; bottom:0; width:min(92%, 620px); transform:translateX(-50%); z-index:-1; pointer-events:none; border-radius:28px;
+    background: radial-gradient(closest-side, rgba(6,19,31,.62), rgba(6,19,31,.3) 70%, rgba(6,19,31,0)); }
+  .hero-main { position:relative; }
+  .photo { position:relative; width:min(62vw, 260px); border-radius:14px; padding:5px;
+    background: linear-gradient(145deg, rgba(201,168,106,.85), rgba(201,168,106,.15) 40%, rgba(255,255,255,.25));
+    box-shadow: 0 24px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.06); }
+  .photo-in { border-radius:10px; overflow:hidden; background: linear-gradient(160deg,#1b4468,#0A1F33); min-height: 120px; }
+  .photo img { display:block; width:100%; height:auto; max-height: 42vh; max-height: 42svh; object-fit: contain; margin:0 auto; background: linear-gradient(160deg,#1b4468,#0A1F33); }
+  .photo.noimg .photo-in { aspect-ratio: 4/5; display:flex; align-items:center; justify-content:center; color:var(--copper); font-family:'Noto Serif TC',serif; font-size:2.4rem; letter-spacing:.1em; }
+  .photo.noimg img { display:none; }
+
+  .name { margin:20px 0 0; font-family:'Noto Serif TC',serif; font-weight:700; font-size: clamp(1.5rem, 6.4vw, 2.1rem); letter-spacing:.06em; text-shadow: 0 1px 2px rgba(6,19,31,.9), 0 2px 18px rgba(6,19,31,.95), 0 0 36px rgba(6,19,31,.8); }
+  .role { margin:6px 0 0; color: var(--copper); font-size: clamp(.9rem, 3.6vw, 1.05rem); letter-spacing:.14em; text-shadow: 0 1px 2px rgba(6,19,31,.95), 0 2px 14px rgba(6,19,31,.95), 0 0 30px rgba(6,19,31,.85); }
+  .rule { width:44px; height:1px; background: var(--copper); margin:18px auto; opacity:.8; }
+  .tagline { margin:0; font-family:'Noto Serif TC',serif; font-weight:500; line-height:1.5; letter-spacing:.06em;
+    font-size: clamp(1.3rem, 5.8vw, 2.4rem); text-shadow: 0 1px 2px rgba(6,19,31,.9), 0 2px 24px rgba(6,19,31,.95), 0 0 40px rgba(6,19,31,.8); }
+  .tagline span { display:block; }
+  .cta { margin-top:26px; display:flex; flex-wrap:wrap; gap:12px; justify-content:center; width:100%; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 26px; border-radius:999px;
+    font-size:.98rem; letter-spacing:.12em; text-decoration:none; transition: transform .25s ease, background .25s ease, box-shadow .25s ease; cursor:pointer; }
+  .btn-primary { background: var(--copper); color: var(--navy); font-weight:700; box-shadow: 0 8px 28px rgba(201,168,106,.28); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(201,168,106,.4); }
+  .btn-ghost { color:#fff; border:1px solid rgba(255,255,255,.4); background: rgba(10,31,51,.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .btn-ghost:hover { border-color: var(--copper); color: var(--copper); transform: translateY(-2px); }
+  .btn:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+  @media (max-width: 420px) { .btn { flex:1 1 100%; max-width: 320px; } }
+
+  @media (min-width: 900px) {
+    .hero-main { padding-top:0; }
+    .photo { width: 300px; }
+    .photo img { max-height: 46vh; max-height: 46svh; }
+    .name { font-size: 2.2rem; }
+  }
+  @media (max-height: 640px) and (orientation: landscape) { .photo { width: 150px; } .photo img { max-height: 36svh; } }
+
+  /* ───── Works 佔位 ───── */
+  .works { position:relative; padding: 88px 20px 96px; background: linear-gradient(180deg, var(--navy-2), var(--navy)); text-align:center; }
+  .works h2 { margin:0 0 28px; font-family:'Noto Serif TC',serif; font-size: clamp(1.6rem, 6vw, 2.2rem); letter-spacing:.14em; }
+  .works .blocks { max-width: 960px; margin: 0 auto; display:grid; gap:14px; grid-template-columns: 1fr; }
+  @media (min-width: 700px) { .works .blocks { grid-template-columns: repeat(3, 1fr); } }
+  .works .blk { aspect-ratio: 4/3; border-radius:10px; border:1px solid rgba(201,168,106,.25); }
+  .works .blk:nth-child(1) { background: linear-gradient(135deg,#1b4468,#0A1F33 60%, rgba(201,168,106,.35)); }
+  .works .blk:nth-child(2) { background: linear-gradient(160deg, rgba(201,168,106,.4), #12324f 55%, #0A1F33); }
+  .works .blk:nth-child(3) { background: linear-gradient(200deg,#2a5b85,#0A1F33 65%); }
+  .works p { margin:26px 0 0; color: rgba(255,255,255,.6); font-size:.9rem; letter-spacing:.2em; }
+
+  /* ───── 減少動態 ───── */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior:auto; }
+    #glass { transition:none; }
+    .btn { transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="pane l" aria-hidden="true"></div>
+  <div class="pane r" aria-hidden="true"></div>
+  <canvas id="glass" aria-hidden="true"></canvas>
+  <div class="hero-shade" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+    <div class="brand" data-in>
+      <b>友泰京玻璃工程</b>
+      <span>TC FEZ GLASS</span>
+    </div>
+
+    <main class="hero-main">
+      <div class="photo" data-in id="photoBox">
+        <div class="photo-in">
+          <img id="photo" src="https://benson.cardtaiwan.com/photo.jpg" alt="李柏融 Benson Lee" decoding="async" fetchpriority="high">
+        </div>
+      </div>
+      <h1 class="name" data-in>李柏融 Benson Lee</h1>
+      <p class="role" data-in>友泰京玻璃工程　執行長</p>
+      <div class="rule" data-in></div>
+      <p class="tagline" data-in><span>讓藝術融入玻璃，</span><span>讓隔熱成為空間美學</span></p>
+      <div class="cta" data-in>
+        <a class="btn btn-primary" href="https://line.me/ti/p/@fez86488989" target="_blank" rel="noopener">加 LINE 諮詢</a>
+        <a class="btn btn-ghost" href="#works">看作品案例</a>
+      </div>
+    </main>
+  </div>
+</header>
+
+<section class="works" id="works">
+  <h2>作品案例</h2>
+  <div class="blocks" aria-hidden="true"><div class="blk"></div><div class="blk"></div><div class="blk"></div></div>
+  <p>完整案例建置中</p>
+</section>
+
+<script>
+  /* 形象照缺圖 → 漸層色塊（不裁臉，只在載入失敗時啟用） */
+  (function () {
+    var img = document.getElementById('photo'), box = document.getElementById('photoBox');
+    function fail() { box.classList.add('noimg'); box.querySelector('.photo-in').setAttribute('data-ph', '1'); box.querySelector('.photo-in').textContent = '友泰京'; }
+    img.addEventListener('error', fail);
+    if (img.complete && img.naturalWidth === 0 && img.src) { /* 尚未完成則等事件 */ }
+  })();
+</script>
+
+<script type="module">
+const root = document.documentElement;
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ── 進場動畫（GSAP 缺席時內容照常可見）── */
+window.addEventListener('load', () => {
+  try {
+    if (!window.gsap) return;
+    if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+    if (!reduce) {
+      gsap.from('[data-in]', { opacity: 0, y: 18, duration: .9, ease: 'power2.out', stagger: .09, clearProps: 'all' });
+      if (window.ScrollTrigger) {
+        gsap.to('#glass', { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true } });
+        gsap.to('.hero-main', { yPercent: -4, opacity: .55, ease: 'none', scrollTrigger: { trigger: '#top', start: 'center top', end: 'bottom top', scrub: true } });
+      }
+    }
+  } catch (e) { /* 忽略 */ }
+});
+
+async function start() {
+  const canvas = document.getElementById('glass');
+  const hero = document.getElementById('top');
+
+  /* WebGL 檢測 */
+  const probe = document.createElement('canvas');
+  if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) throw new Error('no webgl');
+
+  const THREE = await import('three');
+    if (root.classList.contains('no-glass')) return; // 已逾時退回靜態版
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x06131f);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  /* 自訂「攝影棚」環境：深色房間＋多條高亮燈條 → 玻璃板面出現清楚亮帶 */
+  function makeStudioEnv() {
+    const es = new THREE.Scene();
+    es.add(new THREE.Mesh(new THREE.BoxGeometry(40, 40, 40), new THREE.MeshBasicMaterial({ color: 0x16314c, side: THREE.BackSide })));
+    const bar = (w, h, col, k, px, py, pz) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(k), side: THREE.DoubleSide, toneMapped: false }));
+      m.position.set(px, py, pz); m.lookAt(0, 0, 0); es.add(m);
+    };
+    const R = 9;
+    [[20, 1.3, 0xffffff, 14], [-38, 0.9, 0xcfe6ff, 12], [58, 1.6, 0xffe2b0, 11], [-62, 1.1, 0xffffff, 10], [0, 0.6, 0xffffff, 9], [85, 1.0, 0xcfe6ff, 9], [-95, 1.4, 0xffd9a0, 8]].forEach(([deg, w, col, k]) => {
+      const a = THREE.MathUtils.degToRad(deg); bar(w, 22, col, k, Math.sin(a) * R, 0, Math.cos(a) * R);
+    });
+    bar(16, 1.2, 0xffffff, 12, 0, 8, 4);   /* 頂燈條 */
+    bar(16, 1.0, 0xffe2b0, 8, 0, -8, 4);   /* 底燈條 */
+    return es;
+  }
+  const envTex = pmrem.fromScene(makeStudioEnv(), 0.02).texture;
+  scene.environment = envTex;
+  scene.environmentIntensity = 1;
+
+  const FOV = 40, CAM_Z = 9;
+  const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 60);
+  camera.position.set(0, 0, CAM_Z);
+
+  /* 光源（銅金暖光＋冷藍補光） */
+  const warm = new THREE.DirectionalLight(0xC9A86A, 2.2); warm.position.set(-4, 5, 6); scene.add(warm);
+  const cool = new THREE.DirectionalLight(0x7fb2e6, 1.4); cool.position.set(5, -2, 5); scene.add(cool);
+
+  /* ── 背景：漸層＋光斑（讓玻璃有東西可折射）── */
+  function makeBackdropTexture() {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+    const g = c.getContext('2d');
+    const bg = g.createLinearGradient(0, 0, 0, 512);
+    bg.addColorStop(0, '#12385a'); bg.addColorStop(.5, '#0A1F33'); bg.addColorStop(1, '#06131f');
+    g.fillStyle = bg; g.fillRect(0, 0, 512, 512);
+    const blobs = [[90, 120, 190, 'rgba(201,168,106,.42)'], [430, 400, 220, 'rgba(110,170,225,.36)'], [260, 260, 160, 'rgba(255,255,255,.10)']];
+    for (const [x, y, r, col] of blobs) {
+      const rg = g.createRadialGradient(x, y, 0, x, y, r);
+      rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = rg; g.fillRect(0, 0, 512, 512);
+    }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  }
+  const backdrop = new THREE.Mesh(
+    new THREE.PlaneGeometry(1, 1),
+    new THREE.MeshBasicMaterial({ map: makeBackdropTexture(), toneMapped: false })
+  );
+  backdrop.position.z = -4; scene.add(backdrop);
+
+  /* 光條（玻璃後方的細亮線 → 邊緣折射出淡淡色散）*/
+  const stripMats = [
+    new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }),
+    new THREE.MeshBasicMaterial({ color: 0xe6c887, toneMapped: false })
+  ];
+  const stripGeo = new THREE.PlaneGeometry(1, 1);
+  const strips = [];
+
+  /* ── 玻璃板 ── */
+  const coarse = window.matchMedia('(pointer: coarse)').matches;
+  const PW = 1.5, PH = 2.8, SX = coarse ? 36 : 56, SY = coarse ? 66 : 100;
+  const glassMat = new THREE.MeshPhysicalMaterial({
+    color: 0xeaf4ff,
+    metalness: 0,
+    roughness: 0.04,
+    transmission: 0.92,
+    thickness: 2.2,
+    ior: 1.52,
+    attenuationColor: new THREE.Color(0xbfdcff),
+    attenuationDistance: 5,
+    specularIntensity: 1,
+    specularColor: new THREE.Color(0xffffff),
+    envMap: envTex,
+    envMapIntensity: 2.4,
+    clearcoat: 1,
+    clearcoatRoughness: 0.03,
+    side: THREE.DoubleSide
+  });
+  glassMat.dispersion = 2.0; // r166+：色散（低值＝細、淡、連續的邊緣彩偏，避免硬色塊）
+
+  /* 邊緣厚度：薄玻璃框條，厚、折射強、色散更重 → 邊緣高光 */
+  const edgeGlass = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff, metalness: 0, roughness: 0.02, transmission: 1, thickness: 3, ior: 1.6,
+    envMap: envTex, envMapIntensity: 3.2, clearcoat: 1, clearcoatRoughness: 0.02, dispersion: 3
+  });
+  /* 柔和邊緣彩虹：細、淡、連續漸層（取代硬色塊）*/
+  const fringeTex = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 4; const g = c.getContext('2d');
+    const gr = g.createLinearGradient(0, 0, 64, 0);
+    [[0,'rgba(255,80,120,0)'],[.2,'rgba(255,120,110,.35)'],[.35,'rgba(255,210,120,.4)'],[.5,'rgba(140,255,190,.4)'],[.65,'rgba(110,200,255,.4)'],[.8,'rgba(160,130,255,.35)'],[1,'rgba(160,130,255,0)']].forEach(([o,col]) => gr.addColorStop(o, col));
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 4); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const fringeMat = new THREE.MeshBasicMaterial({ map: fringeTex, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false });
+  const fringeGeo = new THREE.PlaneGeometry(0.09, PH);
+  const BT = 0.07, BD = 0.1;  const barGeos = [new THREE.BoxGeometry(PW + BT, BT, BD), new THREE.BoxGeometry(BT, PH, BD)];
+  const edgeMat = new THREE.LineBasicMaterial({ color: 0xfff1cf, transparent: true, opacity: 0.9 });
+  const panels = [];
+  const defs = [
+    { side: -1, k: 1.0,  ph: 0.0, big: true },
+    { side:  1, k: 1.0,  ph: 2.1, big: true },
+    { side:  1, k: 0.5,  ph: 4.2, big: false }
+  ];
+  for (const d of defs) {
+    const geo = new THREE.PlaneGeometry(PW, PH, SX, SY);
+    const base = geo.attributes.position.array.slice();
+    const mesh = new THREE.Mesh(geo, glassMat);
+    const frame = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(-PW/2, -PH/2, 0.003), new THREE.Vector3(PW/2, -PH/2, 0.003),
+      new THREE.Vector3(PW/2, PH/2, 0.003), new THREE.Vector3(-PW/2, PH/2, 0.003)]), edgeMat);
+    mesh.add(frame);
+    [-1, 1].forEach(sd => { const fr = new THREE.Mesh(fringeGeo, fringeMat); fr.position.set(sd * PW/2, 0, 0.02); mesh.add(fr); });
+    [[0, PH/2, 0], [0, -PH/2, 0], [-PW/2, 0, 1], [PW/2, 0, 1]].forEach(([bx, by, g]) => {
+      const b = new THREE.Mesh(barGeos[g], edgeGlass); b.position.set(bx, by, 0); mesh.add(b);
+    });
+    const pivot = new THREE.Group(); pivot.add(mesh); scene.add(pivot);
+    const sa = stripMats.map((m, i) => { const s = new THREE.Mesh(stripGeo, m); s.position.z = -1.6; scene.add(s); strips.push(s); return s; });
+    panels.push({ ...d, geo, base, mesh, pivot, ripples: [], strips: sa, bx: 0, by: 0, bz: 0, s: 1 });
+  }
+
+  /* ── 粒子（≤200）── */
+  const PN = 160;
+  const pp = new Float32Array(PN * 3);
+  for (let i = 0; i < PN; i++) { pp[i*3] = (Math.random()-.5)*16; pp[i*3+1] = (Math.random()-.5)*10; pp[i*3+2] = -3 + Math.random()*4.5; }
+  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pp, 3));
+  const pts = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xC9A86A, size: 0.045, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }));
+  scene.add(pts);
+
+  /* ── 版面：玻璃放在人物左右兩側 ── */
+  let halfW = 4, halfH = 3;
+  function layout() {
+    const w = hero.clientWidth, h = hero.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    halfH = Math.tan(THREE.MathUtils.degToRad(FOV / 2)) * CAM_Z;
+    halfW = halfH * camera.aspect;
+    backdrop.scale.set(halfW * 2 * 1.9 + 2, halfH * 2 * 1.9 + 2, 1);
+    const portrait = camera.aspect <= 1;
+    const s = portrait ? Math.min(halfH * 2 * 0.38 / PH, halfW * 0.62 / PW) : Math.min(halfH * 2 * 0.74 / PH, halfW * 0.40 / PW);
+    for (const p of panels) {
+      p.s = s * p.k;
+      p.mesh.scale.setScalar(p.s);
+      const pw = PW * p.s;
+      let x = portrait ? halfW - pw * 0.42 : halfW * 0.72;
+      p.pivot.visible = !(portrait && !p.big);
+      if (!p.big) x = x * 1.08;
+      p.bx = p.side * x;
+      p.by = portrait ? halfH * (p.side < 0 ? 0.50 : 0.40) : (p.big ? (p.side < 0 ? halfH * 0.10 : -halfH * 0.04) : -halfH * 0.50);
+      p.bz = p.big ? 0 : 0.9;
+      p.pivot.position.set(p.bx, p.by, p.bz);
+      p.strips[0].scale.set(0.05 * p.s + 0.012, PH * p.s * 1.5, 1);
+      p.strips[1].scale.set(0.03 * p.s + 0.01, PH * p.s * 1.5, 1);
+      p.strips[0].position.x = p.bx - pw * 0.22; p.strips[0].position.y = p.by;
+      p.strips[1].position.x = p.bx + pw * 0.26; p.strips[1].position.y = p.by;
+    }
+  }
+  layout();
+
+  /* ── 漣漪 ── */
+  const MAX_RIPPLES = 5, SPEED = 1.1, K = 6.0;
+  let time = 0;
+  const smooth = (a) => a <= 0 ? 0 : a >= 1 ? 1 : a * a * (3 - 2 * a);
+  function updatePanel(p, t, animated) {
+    const pos = p.geo.attributes.position.array, b = p.base;
+    const rs = p.ripples;
+    for (let i = rs.length - 1; i >= 0; i--) if (t - rs[i].t > 5.5) rs.splice(i, 1);
+    for (let i = 0; i < pos.length; i += 3) {
+      const x = b[i], y = b[i+1];
+      const mask = smooth((1 - Math.abs(x) / (PW/2)) * 7) * smooth((1 - Math.abs(y) / (PH/2)) * 7);
+      let z = animated ? (Math.sin(x * 3.2 + t * 0.7 + p.ph) * 0.012 + Math.sin(y * 2.4 - t * 0.55 + p.ph) * 0.010 + Math.sin((x + y) * 4.1 + t * 0.9) * 0.004) : 0;
+      for (let r = 0; r < rs.length; r++) {
+        const R = rs[r], age = t - R.t, dx = x - R.x, dy = y - R.y;
+        const d = Math.sqrt(dx*dx + dy*dy), front = age * SPEED, e = (d - front) / 1.0;
+        z += Math.sin((d - front) * K) * Math.exp(-e*e) * Math.exp(-age * 0.55) * R.a;
+      }
+      pos[i+2] = z * mask;
+    }
+    p.geo.attributes.position.needsUpdate = true;
+    p.geo.computeVertexNormals();
+  }
+  function addRipple(p, lx, ly, a) {
+    p.ripples.push({ x: lx, y: ly, t: time, a });
+    if (p.ripples.length > MAX_RIPPLES) p.ripples.shift();
+  }
+
+  /* ── 指標：視差＋拖曳慣性＋點擊漣漪 ── */
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane(), hitPt = new THREE.Vector3();
+  const meshes = panels.map(p => p.mesh);
+  const mouse = { x: 0, y: 0, cx: 0, cy: 0 };
+  const drag = { on: false, id: null, sx: 0, sy: 0, lx: 0, ly: 0, moved: false, ry: 0, rx: 0, vy: 0, vx: 0 };
+  let lastMoveRipple = 0;
+
+  function toNDC(e) {
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  }
+  function rippleAt(e, force) {
+    toNDC(e); ray.setFromCamera(ndc, camera);
+    const hits = ray.intersectObjects(meshes, false);
+    if (hits.length) {
+      const h = hits[0], p = panels[meshes.indexOf(h.object)], l = h.object.worldToLocal(h.point.clone());
+      addRipple(p, l.x / p.s, l.y / p.s, force ? 0.14 : 0.06);
+      return;
+    }
+    if (!force) return;
+    /* 點在空白處：從最近的玻璃板邊緣擴散 */
+    let best = null, bd = 1e9;
+    for (const p of panels) {
+      p.mesh.updateWorldMatrix(true, false);
+      plane.setFromNormalAndCoplanarPoint(new THREE.Vector3(0, 0, 1).applyQuaternion(p.mesh.getWorldQuaternion(new THREE.Quaternion())), p.mesh.getWorldPosition(new THREE.Vector3()));
+      if (!ray.ray.intersectPlane(plane, hitPt)) continue;
+      const l = p.mesh.worldToLocal(hitPt.clone());
+      const cx = Math.max(-PW/2 * p.s, Math.min(PW/2 * p.s, l.x)), cy = Math.max(-PH/2 * p.s, Math.min(PH/2 * p.s, l.y));
+      const dd = Math.hypot(l.x - cx, l.y - cy);
+      if (dd < bd) { bd = dd; best = { p, x: cx / p.s, y: cy / p.s }; }
+    }
+    if (best) addRipple(best.p, best.x, best.y, 0.1);
+  }
+
+  if (!reduce) {
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      mouse.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+      mouse.y = ((e.clientY - r.top) / r.height) * 2 - 1;
+      if (drag.on) {
+        const dx = e.clientX - drag.lx, dy = e.clientY - drag.ly;
+        if (!drag.moved && Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy) > 6) {
+          if (e.pointerType === 'touch' && Math.abs(e.clientY - drag.sy) > Math.abs(e.clientX - drag.sx)) { drag.on = false; return; }
+          drag.moved = true;
+          try { hero.setPointerCapture(drag.id); } catch (_) {}
+        }
+        if (drag.moved) {
+          drag.vy = dx * 0.006; drag.vx = (e.pointerType === 'touch' ? 0 : dy * 0.004);
+          drag.ry += drag.vy; drag.rx += drag.vx;
+        }
+        drag.lx = e.clientX; drag.ly = e.clientY;
+      } else {
+        const now = performance.now();
+        if (e.pointerType === 'mouse' && now - lastMoveRipple > 90) { lastMoveRipple = now; rippleAt(e, false); }
+      }
+    }, { passive: true });
+    hero.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('a,button')) return;
+      drag.on = true; drag.moved = false; drag.id = e.pointerId;
+      drag.sx = drag.lx = e.clientX; drag.sy = drag.ly = e.clientY;
+      rippleAt(e, true);
+    }, { passive: true });
+    const end = () => { drag.on = false; };
+    hero.addEventListener('pointerup', end);
+    hero.addEventListener('pointercancel', end);
+    hero.addEventListener('lostpointercapture', end);
+    hero.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { mouse.x = 0; mouse.y = 0; } });
+  }
+
+  /* ── 渲染迴圈 ── */
+  const clock = new THREE.Clock();
+  let raf = 0, running = false, inView = true, disposed = false;
+  const lim = (v, m) => Math.max(-m, Math.min(m, v));
+
+  function frame() {
+    raf = 0;
+    if (!running || disposed) return;
+    const dt = Math.min(clock.getDelta(), 0.05);
+    time += dt;
+    mouse.cx += (mouse.x - mouse.cx) * 0.06;
+    mouse.cy += (mouse.y - mouse.cy) * 0.06;
+
+    if (!drag.on) { /* 慣性＋緩慢回正 */
+      drag.ry += drag.vy; drag.rx += drag.vx;
+      drag.vy *= 0.94; drag.vx *= 0.94;
+      drag.vy -= drag.ry * 0.0016; drag.vx -= drag.rx * 0.0016;
+      drag.ry *= 0.995; drag.rx *= 0.995;
+    }
+    drag.ry = lim(drag.ry, 1.6); drag.rx = lim(drag.rx, 0.8);
+
+    panels.forEach((p, i) => {
+      const sway = time * 0.35 + p.ph;
+      p.pivot.rotation.y = p.side * -0.22 + Math.sin(sway) * 0.09 + mouse.cx * 0.16 + drag.ry;
+      p.pivot.rotation.x = Math.sin(sway * 0.8 + 1) * 0.05 - mouse.cy * 0.10 + drag.rx;
+      p.pivot.rotation.z = p.side * 0.04 + Math.sin(sway * 0.6) * 0.02;
+      const depth = p.big ? 1 : 1.6;
+      p.pivot.position.set(p.bx + mouse.cx * 0.18 * depth, p.by + Math.sin(sway * 0.9) * 0.12 + -mouse.cy * 0.10 * depth, p.bz);
+      updatePanel(p, time, true);
+    });
+    strips.forEach((s, i) => { s.position.y += Math.sin(time * 0.3 + i) * 0.0008; });
+    pts.rotation.y = Math.sin(time * 0.05) * 0.06;
+    pts.position.x = -mouse.cx * 0.12; pts.position.y = mouse.cy * 0.08;
+    camera.position.x = mouse.cx * 0.15; camera.position.y = -mouse.cy * 0.10; camera.lookAt(0, 0, 0);
+
+    renderer.render(scene, camera);
+    raf = requestAnimationFrame(frame);
+  }
+  function renderStatic() {
+    panels.forEach(p => {
+      p.pivot.rotation.set(0, p.side * -0.22, p.side * 0.04);
+      updatePanel(p, 0, false);
+    });
+    camera.lookAt(0, 0, 0);
+    renderer.render(scene, camera);
+  }
+  function play() {
+    if (reduce || disposed || running || document.hidden || !inView) return;
+    running = true; clock.getDelta(); raf = requestAnimationFrame(frame);
+  }
+  function pause() { running = false; if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+
+  document.addEventListener('visibilitychange', () => document.hidden ? pause() : play());
+  new IntersectionObserver((en) => { inView = en[0].isIntersecting; inView ? play() : pause(); }, { threshold: 0 }).observe(hero);
+  let rz = 0;
+  new ResizeObserver(() => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { layout(); if (reduce) renderStatic(); }); }).observe(hero);
+
+  function dispose() {
+    disposed = true; pause();
+    panels.forEach(p => p.geo.dispose());
+    [glassMat, edgeGlass, edgeMat, fringeMat, fringeTex, ...stripMats, backdrop.material, pts.material].forEach(m => m.dispose());
+    barGeos.forEach(g => g.dispose()); fringeGeo.dispose(); stripGeo.dispose(); backdrop.geometry.dispose(); backdrop.material.map.dispose(); pg.dispose();
+    envTex.dispose(); pmrem.dispose(); renderer.dispose();
+  }
+  window.addEventListener('pagehide', dispose);
+
+  /* 就緒 */
+  if (reduce) renderStatic(); else { updatePanel(panels[0], 0, true); renderer.render(scene, camera); }
+  window.__glassReady = true;
+  root.classList.add('glass-on');
+  play();
+}
+
+start().catch((err) => {
+  console.warn('[glass] fallback to static:', err && err.message);
+  root.classList.add('no-glass');
+});
+</script>
+</body>
+</html>
