@@ -394,6 +394,23 @@
   /* 文字層不吃事件 → 空白／文字處的拖曳穿透到 canvas；按鈕照常可點 */
   .hero .logo,.hero .portrait,.hero .portrait-ph,.hero .name,.hero .role,.hero .slogan,.hero .tags,.hero .actions{pointer-events:none}
   .hero .actions .btn{pointer-events:auto}
+  /* 色調 chip：小而低調；僅 3D 成功（glass-ready）才顯示，失敗／無 JS 時不佔位 */
+  .hero{--hacc:var(--gold-2)}
+  .hero .slogan i,.hero .logo small{transition:color .4s ease}
+  .hero .slogan i{color:var(--hacc)}
+  .tints{position:relative;z-index:1;display:none;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0 0;pointer-events:none}
+  html.glass-ready .tints{display:flex}
+  html.no-glass .tints{display:none !important}
+  .tint{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;min-width:64px;padding:0 12px;
+        border-radius:999px;font:inherit;font-size:12.5px;letter-spacing:.04em;color:rgba(255,255,255,.72);
+        background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);cursor:pointer;
+        -webkit-tap-highlight-color:transparent;
+        transition:background-color .4s ease,color .4s ease,border-color .4s ease}
+  .tint i{box-sizing:border-box;width:12px;height:12px;border-radius:50%;border:1px solid rgba(8,16,28,.75);box-shadow:0 0 0 1px rgba(255,255,255,.28);flex:none}
+  .tint[aria-pressed="true"]{background:var(--hacc);border-color:var(--hacc);color:#14100a;font-weight:700}
+  .tint[aria-pressed="true"] i{border-color:rgba(20,16,10,.55)}
+  .tint:focus-visible{outline:2px solid var(--hacc);outline-offset:2px}
+  @media (max-width:340px){.tint{padding:0 10px;gap:5px}}
   html.no-glass #glassHero{display:none}
   html.no-glass .hero{background:linear-gradient(160deg,#0A1F33 0%,#132B45 100%)}
   @media (prefers-reduced-motion: reduce){
@@ -460,6 +477,12 @@
       <a class="btn" data-link="ig" href="#"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><radialGradient id="igGrad" cx="30%" cy="107%" r="150%"><stop offset="0%" stop-color="#FDF497"/><stop offset="5%" stop-color="#FDF497"/><stop offset="45%" stop-color="#FD5949"/><stop offset="60%" stop-color="#D6249F"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6.6" fill="url(#igGrad)"/><rect x="5.1" y="5.1" width="13.8" height="13.8" rx="4.3" fill="none" stroke="#FFFFFF" stroke-width="1.7"/><circle cx="12" cy="12" r="3.55" fill="none" stroke="#FFFFFF" stroke-width="1.7"/><circle cx="16.7" cy="7.3" r="1.05" fill="#FFFFFF"/></svg></span>IG 作品</a>
       <a class="btn" data-link="map" href="#"><span class="ic"><svg class="gm" viewBox="0 0 256 367" aria-hidden="true" focusable="false"><path fill="#34A853" d="M70.5853976,271.865254 C81.1995596,285.391378 90.8598594,299.639537 99.4963338,314.50654 C106.870174,328.489419 109.94381,337.97007 115.333495,354.817346 C118.638014,364.124835 121.625069,366.902652 128.046515,366.902652 C135.045169,366.902652 138.219816,362.176756 140.672953,354.867852 C145.766819,338.95854 149.763988,326.815514 156.069992,315.343493 C168.443902,293.193112 183.819296,273.510299 198.927732,254.592287 C203.018698,249.238677 229.462067,218.047767 241.366994,193.437035 C241.366994,193.437035 255.999233,166.402027 255.999233,128.645368 C255.999233,93.3274168 241.569017,68.8321265 241.569017,68.8321265 L200.024428,79.9578224 L174.793197,146.408963 L168.552129,155.57215 L167.303915,157.231625 L165.64444,159.309576 L162.729537,162.628525 L158.56642,166.791642 L136.098575,185.09637 L79.928962,217.528279 L70.5853976,271.865254 Z"/><path fill="#FBBC04" d="M12.6120081,188.891517 C26.3207125,220.205084 52.7568668,247.730719 70.6431185,271.8869 L165.64444,159.352866 C165.64444,159.352866 152.260416,176.856717 127.981579,176.856717 C100.939355,176.856717 79.0920095,155.2619 79.0920095,128.032084 C79.0920095,109.359386 90.325932,96.5309245 90.325932,96.5309245 L25.8373003,113.811107 L12.6120081,188.891517 Z"/><path fill="#4285F4" d="M166.705061,5.78651629 C198.256727,15.959818 225.262874,37.3165365 241.597878,68.8104812 L165.673301,159.28793 C165.673301,159.28793 176.907223,146.228586 176.907223,127.671329 C176.907223,99.8065834 153.443693,78.990998 128.09702,78.990998 C104.128433,78.990998 90.3620076,96.4659886 90.3620076,96.4659886 L90.3620076,39.4666386 L166.705061,5.78651629 Z"/><path fill="#1A73E8" d="M30.0148476,45.7654275 C48.8607087,23.2182162 82.0213432,0 127.736265,0 C149.915506,0 166.625695,5.82259183 166.625695,5.82259183 L90.2898565,96.5164943 L36.2054099,96.5164943 L30.0148476,45.7654275 Z"/><path fill="#EA4335" d="M12.6120081,188.891517 C12.6120081,188.891517 0,164.194204 0,128.414485 C0,94.5972757 13.145926,65.0369799 30.0148476,45.7654275 L90.3331471,96.5237094 L12.6120081,188.891517 Z"/></svg></span>導航門市</a>
     </nav>
+    <div class="tints" role="group" aria-label="玻璃色調">
+      <button class="tint" type="button" data-tint="clear" aria-pressed="false"><i style="background:#e9f2f7"></i>清透</button>
+      <button class="tint" type="button" data-tint="teal" aria-pressed="false"><i style="background:#2bb6ae"></i>湖水青</button>
+      <button class="tint" type="button" data-tint="amber" aria-pressed="true"><i style="background:#d9a441"></i>琥珀金</button>
+      <button class="tint" type="button" data-tint="smoke" aria-pressed="false"><i style="background:#9aa3ad"></i>煙燻灰</button>
+    </div>
   </header>
 
   <!-- ═══════════ 2 ═══════════ -->
@@ -2382,66 +2405,78 @@ function init(THREE, RoundedBoxGeometry){
   const pMat = track(new THREE.PointsMaterial({ color:0xC9A86A, size:0.035, transparent:true, opacity:.5, depthWrite:false }));
   const pts = new THREE.Points(pGeo, pMat); scene.add(pts);
 
-  /* 色調：預設「銅金」那組（正式站先不加切換按鈕） */
-  const TINT = { att:'#9fd8e4', dist:7, ga:'#C9A86A', gb:'#3b8fb5' };
-  const cGa = new THREE.Color(TINT.ga), cGb = new THREE.Color(TINT.gb);
-  U.uA.value.copy(cGa); U.uB.value.copy(cGb); pMat.color.copy(cGa);
+/* 色調：清透／湖水青／琥珀金（預設，品牌銅金）／煙燻灰；切換時玻璃 attenuationColor、背景光暈、hero 強調色一起變（約 0.4 秒） */
+  const TINTS = {
+    clear: { att:'#9fd8e4', dist:7,   ga:'#C9A86A', gb:'#3b8fb5', acc:'#BFE3EE' },
+    teal:  { att:'#18c9b8', dist:2.6, ga:'#16b8a6', gb:'#2ec4d6', acc:'#4FD6C8' },
+    amber: { att:'#ffbb3d', dist:2.4, ga:'#eba52f', gb:'#c9783a', acc:'' },
+    smoke: { att:'#c3cad3', dist:4.5, ga:'#b4bcc6', gb:'#7f8893', acc:'#CDD3DA' }
+  };
+  const mk = (t) => ({ att:new THREE.Color(t.att), dist:t.dist, ga:new THREE.Color(t.ga), gb:new THREE.Color(t.gb) });
+  const cur = mk(TINTS.amber), from = mk(TINTS.amber), tgt = mk(TINTS.amber);
+  let tw = 1;                                    // 0→1 補間進度（TINT_DUR 秒）
+  const TINT_DUR = 0.4, WHITE = new THREE.Color(0xffffff);
 
   const BASE_ENV = 1.7;
   const mat = track(new THREE.MeshPhysicalMaterial({
     color:0xffffff, transmission:1, roughness:0.05, thickness:2.5, ior:1.5,
     clearcoat:1, clearcoatRoughness:0.02,
     iridescence:0.12, iridescenceIOR:1.3, iridescenceThicknessRange:[120,380],
-    attenuationColor:new THREE.Color(TINT.att), attenuationDistance:TINT.dist,
+    attenuationColor:cur.att.clone(), attenuationDistance:cur.dist,
     envMapIntensity:BASE_ENV, metalness:0, specularIntensity:1
   }));
 
-  /* 玻璃群（只用寬版配置；整群縮放後塞進 logo 下緣～形象照下緣的帶狀區） */
+  /* 玻璃：左右對稱各 2 片（主＋外側）；實際尺寸／位置由 layout() 依頭像圓框計算 */
   const rig = new THREE.Group(); scene.add(rig);
-  const cluster = new THREE.Group(); rig.add(cluster);
-  const CW = 8.6, CH = 4.6, CX = 0.3;
-  cluster.position.set(-CX, 0, 0);
   const plates = [];
-  const shadowTex = gradTex(256, 256, [[0,'rgba(2,8,14,.34)'], [.2,'rgba(2,8,14,.27)'], [.4,'rgba(2,8,14,.14)'], [.65,'rgba(2,8,14,.045)'], [1,'rgba(2,8,14,0)']], true);
-  const shadowMat = track(new THREE.MeshBasicMaterial({ map:shadowTex, transparent:true, depthWrite:false }));
-  const shadowGeo = track(new THREE.PlaneGeometry(1,1));
-  [
-    { w:2.6,  h:3.7, d:0.4,  ph:0,   v:[1.5, 0.2, 0.2, -0.32, 0.03] },
-    { w:2.0,  h:2.9, d:0.32, ph:2.1, v:[-1.2, -0.5, -1.2, 0.34, -0.05] },
-    { w:1.5,  h:2.2, d:0.26, ph:4.2, v:[3.3, -1.0, 1.1, -0.5, 0.08] },
-    { w:0.95, h:1.4, d:0.2,  ph:1.3, v:[-2.5, 1.35, -2.0, 0.5, -0.1] },
-    { w:0.8,  h:1.15,d:0.16, ph:3.3, v:[4.0, 1.55, -1.4, -0.6, 0.12] }
-  ].forEach(p => {
-    const g = track(new RoundedBoxGeometry(p.w, p.h, p.d, 6, Math.min(0.08, p.d * 0.3)));
-    const m = new THREE.Mesh(g, mat);
-    p.x = p.v[0]; p.y = p.v[1]; p.z = p.v[2]; p.ry = p.v[3]; p.rz = p.v[4];
-    m.position.set(p.x, p.y, p.z); m.rotation.set(0, p.ry, p.rz);
-    m.userData = p; cluster.add(m); plates.push(m);
-    const s = new THREE.Mesh(shadowGeo, shadowMat);
-    s.scale.set(p.w * 2.3, p.h * 0.34, 1);
-    s.position.set(p.x, p.y - p.h/2 - 0.02, p.z - 0.3);
-    cluster.add(s); p.shadow = s;
-  });
+  for(let i = 0; i < 4; i++){
+    const m = new THREE.Mesh(track(new RoundedBoxGeometry(.5, 1, .08, 4, .03)), mat);
+    m.userData = { ph: i * 1.7, x:0, y:0, base:0, side:1, tier:0, bob:.04 };
+    rig.add(m); plates.push(m);
+  }
 
-  /* 發光體：在玻璃後方，讓折射有東西可扭曲 */
+  /* 發光體：在玻璃後方，讓折射有東西可扭曲（放在 back 群組，layout 依頭像置中、左右對稱） */
+  const back = new THREE.Group(); scene.add(back);
   const emitters = [];
   function emitter(geo, color, intensity, spec){
     const mt = track(new THREE.MeshStandardMaterial({ color:0x000000, emissive:new THREE.Color(color), emissiveIntensity:intensity, roughness:1, metalness:0 }));
     const m = new THREE.Mesh(track(geo), mt);
-    m.renderOrder = -5; cluster.add(m);
+    m.renderOrder = -5; back.add(m);
     const v = spec.v; spec.pos = v.slice(0, 3);
     if(v.length === 4) m.scale.setScalar(v[3]); else m.scale.set(v[3], v[4], v[5]);
     m.position.set(v[0], v[1], v[2]); m.rotation.z = spec.rz || 0;
     emitters.push(Object.assign({ mesh:m, mat:mt, base:intensity }, spec));
   }
   const sphereGeo = new THREE.SphereGeometry(1, 40, 28), barGeo = new THREE.BoxGeometry(1,1,1);
-  emitter(sphereGeo, '#C9A86A', 4.2, { v:[1.0, 0.5, -3.4, 0.62], amp:[0.5, 0.22], sp:0.22, ph:0 });
-  emitter(sphereGeo, '#fff1dc', 5,   { v:[-1.5, -0.7, -4.0, 0.42], amp:[0.4, 0.25], sp:0.3, ph:2.4 });
-  emitter(barGeo, '#ffffff', 4.5,    { v:[0.3, 1.0, -3.0, 5.4, 0.14, 0.14], amp:[0.6, 0.18], sp:0.18, ph:1.0, rz:-0.07 });
-  emitter(barGeo, '#ffe9c4', 4,      { v:[0.6, -1.5, -4.4, 6.0, 0.1, 0.1], amp:[-0.7, 0.14], sp:0.15, ph:3.5, rz:0.05 });
-  emitters[0].mat.emissive.copy(cGa).lerp(new THREE.Color(0xffffff), 0.25);
-  emitters[2].mat.emissive.copy(cGb).lerp(new THREE.Color(0xffffff), 0.25);
+  emitter(sphereGeo, '#C9A86A', 4.2, { v:[-2.3, 0.4, -3.4, 0.5],  amp:[0.2, 0.2], sp:0.22, ph:0 });
+  emitter(sphereGeo, '#fff1dc', 4,   { v:[2.3, -0.4, -4.0, 0.5],  amp:[-0.2, 0.2], sp:0.3, ph:2.4 });
+  emitter(barGeo, '#ffffff', 2.2,    { v:[0, 0.9, -3.0, 8, 0.07, 0.07],   amp:[0.4, 0.12], sp:0.18, ph:1.0, rz:-0.05 });
+  emitter(barGeo, '#ffe9c4', 2,      { v:[0, -0.9, -4.4, 8, 0.06, 0.06],  amp:[-0.4, 0.1], sp:0.15, ph:3.5, rz:0.04 });
 
+  function applyTint(){
+    mat.attenuationColor.copy(cur.att); mat.attenuationDistance = cur.dist;
+    U.uA.value.copy(cur.ga); U.uB.value.copy(cur.gb); pMat.color.copy(cur.ga);
+    emitters[0].mat.emissive.copy(cur.ga).lerp(WHITE, 0.25);
+    emitters[2].mat.emissive.copy(cur.gb).lerp(WHITE, 0.25);
+  }
+  applyTint();
+
+  /* 色調按鈕（hero 內 .tints）：同時改 3D 與 hero 強調色 */
+  const tintBtns = [...hero.querySelectorAll('.tint')];
+  const onTint = (b) => () => {
+    const t = TINTS[b.dataset.tint]; if(!t) return;
+    tintBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    if(t.acc) hero.style.setProperty('--hacc', t.acc); else hero.style.removeProperty('--hacc');
+    const n = mk(t);
+    from.att.copy(cur.att); from.dist = cur.dist; from.ga.copy(cur.ga); from.gb.copy(cur.gb);
+    tgt.att.copy(n.att); tgt.dist = n.dist; tgt.ga.copy(n.ga); tgt.gb.copy(n.gb);
+    tw = 0;
+    if(reduce){ tw = 1; cur.att.copy(tgt.att); cur.dist = tgt.dist; cur.ga.copy(tgt.ga); cur.gb.copy(tgt.gb); applyTint(); renderOnce(); }
+    else wake();
+  };
+  const tintHandlers = tintBtns.map(b => { const h = onTint(b); b.addEventListener('click', h); return [b, h]; });
+
+  
   /* 光源掃過 */
   const sweep = new THREE.PointLight(0xfff3dc, 0, 22, 1.4); sweep.position.set(-8, 1, 4); scene.add(sweep);
   const key = new THREE.DirectionalLight(0xffffff, 0.5); key.position.set(3, 5, 6); scene.add(key);
@@ -2464,7 +2499,7 @@ function init(THREE, RoundedBoxGeometry){
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     drag.x = e.clientX; drag.y = e.clientY;
     drag.vy = dx * 0.006; drag.vx = dy * 0.004;
-    drag.ry += drag.vy; drag.rx = THREE.MathUtils.clamp(drag.rx + drag.vx, -0.6, 0.6);
+    drag.ry = THREE.MathUtils.clamp(drag.ry + drag.vy, -0.7, 0.7); drag.rx = THREE.MathUtils.clamp(drag.rx + drag.vx, -0.6, 0.6);
   };
   const onUp = (e) => {
     drag.on = false; canvas.classList.remove('dragging');
@@ -2478,34 +2513,58 @@ function init(THREE, RoundedBoxGeometry){
     canvas.addEventListener('pointermove', onDragMove);
   }
 
-  /* 版面：玻璃群放在「logo 下緣 ～ 形象照下緣」的帶狀區（避開姓名／標語／按鈕） */
+/* 版面：「展示櫃」對稱構圖——以頭像圓框為中心，左右各一片主玻璃（同角度、同大小）＋外側較小一片；
+     全部限制在「logo 下緣 ～ 姓名上緣」的橫帶內，且與頭像圓框保留安全間距 */
   function layout(){
     const w = Math.max(1, hero.clientWidth), h = Math.max(1, hero.clientHeight);
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
     const vh = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const vw = vh * camera.aspect;
+    const u = vh / h;   // 每 1 CSS px 對應的世界單位（z=0 平面）
 
     const hr = hero.getBoundingClientRect();
-    const logo = hero.querySelector('.logo'), pic = hero.querySelector('.portrait, .portrait-ph');
-    let y0 = logo ? (logo.getBoundingClientRect().bottom - hr.top) / h + .01 : .1;
-    let y1 = pic ? (pic.getBoundingClientRect().bottom - hr.top) / h : .45;
-    y0 = Math.min(Math.max(y0, .04), .5); y1 = Math.max(y1, y0 + .15);
-    const x0 = .02, x1 = .98;
+    const logo = hero.querySelector('.logo'), pic = hero.querySelector('.portrait, .portrait-ph'), nm = hero.querySelector('.name');
+    const pr = pic ? pic.getBoundingClientRect() : { left:w/2-80, right:w/2+80, top:h*.2, bottom:h*.2+160, width:160, height:160 };
+    const cx = (pr.left + pr.right) / 2 - hr.left, cy = (pr.top + pr.bottom) / 2 - hr.top, R = pr.width / 2;
+    const bandTop = (logo ? logo.getBoundingClientRect().bottom - hr.top : pr.top - hr.top - 14) + 6;
+    const bandBot = (nm ? nm.getBoundingClientRect().top - hr.top : pr.bottom - hr.top + 12) - 4;
+    const bandH = Math.max(60, bandBot - bandTop), bandC = (bandTop + bandBot) / 2;
 
-    const s = Math.min(((y1 - y0) * vh) / CH, ((x1 - x0) * vw) / CW, 1.4);
-    rig.scale.setScalar(s);
-    rig.position.set(vw * ((x0 + x1) / 2 - .5), vh * (.5 - (y0 + y1) / 2), 0);
+    const GAP = Math.max(8, R * .09), EDGE = 6;                         // 與圓框的安全間距、與畫面邊緣的間距
+    const space = Math.max(40, cx - R - GAP - EDGE);                     // 單側可用寬度（px）
+    const g2 = Math.max(4, space * .07);
+    const w1 = space * .50, w2 = space * .30;                            // 主玻璃／外側玻璃寬（含轉角餘裕）
+    const h1 = Math.min(bandH - 16, w1 * 3.0), h2 = h1 * .74;
+    const x1 = R + GAP + w1 / 2 + 2, x2 = R + GAP + w1 + g2 + w2 / 2 + 2;
+    const spec = [ [x1,w1,h1,0], [x2,w2,h2,1] ];
+
+    let k = 0;
+    spec.forEach(([xo, pw, ph, tier]) => [-1, 1].forEach(side => {
+      const m = plates[k++], p = m.userData;
+      m.geometry.dispose(); m.geometry = new RoundedBoxGeometry(pw * u, ph * u, Math.max(pw * u * .12, .05), 6, Math.min(.06, pw * u * .08));
+      p.x = (cx - w / 2 + side * xo) * u;
+      p.y = (h / 2 - cy) * u;                                            // 垂直置中於頭像中心
+      p.base = (side * -1) * (.34 + tier * .06);                         // 向中心微轉，左右鏡像、同角度
+      p.side = side; p.tier = tier; p.bob = 4 * u;
+      m.position.set(p.x, p.y, -tier * .02);
+    }));
+    rig.position.set(0, 0, 0);
+
+    /* 發光體群：以頭像為中心，左右對稱散布在玻璃後方 */
+    back.position.set((cx - w / 2) * u, (h / 2 - cy) * u, 0);
+    back.scale.setScalar(Math.max(.3, (R + space) * u / 3));
 
     const bvh = 2 * (camera.position.z - backdrop.position.z) * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     backdrop.scale.set(bvh * camera.aspect * 1.2, bvh * 1.2, 1);
     U.uAsp.value = camera.aspect;
     const P = (v, fx, fy) => v.set((fx - .5) * camera.aspect, .5 - fy);
-    P(U.uPA.value, (x0 + x1) / 2 + .04, (y0 + y1) / 2 - .04);
-    P(U.uPB.value, .15, Math.min(.8, y1 + .15));
-    P(U.uPC.value, .85, Math.min(.85, y1 + .2));
+    P(U.uPA.value, .2, cy / h);
+    P(U.uPB.value, .8, cy / h + .04);
+    P(U.uPC.value, .5, cy / h);
   }
 
+  
   /* 渲染迴圈 */
   const clock = new THREE.Clock();
   let raf = 0, inView = true, ready = false, disposed = false;
@@ -2521,22 +2580,28 @@ function init(THREE, RoundedBoxGeometry){
     const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
     mouse.sx += (mouse.x - mouse.sx) * 0.05; mouse.sy += (mouse.y - mouse.sy) * 0.05;
     if(!drag.on){
-      drag.ry += drag.vy; drag.rx = THREE.MathUtils.clamp(drag.rx + drag.vx, -0.6, 0.6);
+      drag.ry = THREE.MathUtils.clamp(drag.ry + drag.vy, -0.7, 0.7); drag.rx = THREE.MathUtils.clamp(drag.rx + drag.vx, -0.6, 0.6);
       drag.vy *= 0.94; drag.vx *= 0.94; drag.ry *= 0.992; drag.rx *= 0.992;
     }
-    rig.rotation.y = drag.ry + mouse.sx * 0.16;
-    rig.rotation.x = drag.rx + mouse.sy * 0.09;
-    camera.position.x = mouse.sx * 0.35; camera.position.y = -mouse.sy * 0.22;
+    camera.position.x = mouse.sx * 0.3; camera.position.y = -mouse.sy * 0.18;
     camera.lookAt(0, 0, 0);
 
+    if(tw < 1){
+      tw = Math.min(1, tw + dt / TINT_DUR);
+      const k = tw * tw * (3 - 2 * tw);
+      cur.att.copy(from.att).lerp(tgt.att, k); cur.dist = from.dist + (tgt.dist - from.dist) * k;
+      cur.ga.copy(from.ga).lerp(tgt.ga, k);    cur.gb.copy(from.gb).lerp(tgt.gb, k);
+      applyTint();
+    }
+
+    /* 玻璃只在原地轉動（不繞頭像轉）→ 永遠不會掃進頭像圓框；左右用鏡像角度 */
     plates.forEach(m => {
       const p = m.userData;
-      m.rotation.y = p.ry + Math.sin(t * 0.28 + p.ph) * 0.09;
-      m.rotation.x = Math.sin(t * 0.21 + p.ph * 1.3) * 0.04;
-      const dy = Math.sin(t * 0.35 + p.ph) * 0.1;
-      m.position.y = p.y + dy;
-      p.shadow.scale.x = p.w * 2.3 * (1 - dy * 0.5);
+      m.rotation.y = p.base + (drag.ry + mouse.sx * 0.12) + Math.sin(t * 0.28 + p.ph) * 0.07 * p.side;
+      m.rotation.x = drag.rx + mouse.sy * 0.06 + Math.sin(t * 0.21 + p.ph * 1.3) * 0.03;
+      m.position.y = p.y + Math.sin(t * 0.35 + p.ph) * p.bob;
     });
+
     emitters.forEach(e => {
       const a = t * e.sp + e.ph;
       e.mesh.position.set(e.pos[0] + Math.sin(a) * e.amp[0], e.pos[1] + Math.sin(a * 1.3 + 1) * e.amp[1], e.pos[2]);
@@ -2582,6 +2647,7 @@ function init(THREE, RoundedBoxGeometry){
     if(raf) cancelAnimationFrame(raf);
     io.disconnect(); ro.disconnect();
     removeEventListener('pointermove', onMove);
+    tintHandlers.forEach(([b, h]) => b.removeEventListener('click', h));
     document.removeEventListener('visibilitychange', onVis);
     disposables.forEach(o => o.dispose && o.dispose());
     renderer.dispose(); renderer.forceContextLoss();
