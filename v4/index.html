@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>李柏融 Benson Lee｜友泰京玻璃工程　執行長</title>
+<meta name="description" content="讓藝術融入玻璃，讓隔熱成為空間美學">
+<meta name="theme-color" content="#0A1F33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<style>
+  :root { --navy:#0A1F33; --navy-2:#06131f; --copper:#C9A86A; --ink:#fff; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html, body { margin:0; background: var(--navy-2); color: var(--ink); overflow-x: clip; max-width: 100%; }
+  body { font-family: 'Noto Sans TC', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .serif { font-family: 'Noto Serif TC', 'Noto Sans TC', serif; }
+
+  /* Hero：底色＋poster 靜態圖（預設即退回狀態） */
+  .hero {
+    position: relative; min-height: 100vh; min-height: 100svh; width: 100%;
+    overflow: hidden; isolation: isolate;
+    background: linear-gradient(170deg, #0f2d4a 0%, var(--navy) 45%, var(--navy-2) 100%);
+  }
+  .hero-bg { position:absolute; inset:0; z-index:0; overflow:hidden;
+    background: url('benson-hero-poster.jpg') center / cover no-repeat; }
+  .hero-bg video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;
+    opacity:0; transition: opacity 1s ease; pointer-events:none; }
+  .hero-bg video.on { opacity:1; }
+  /* 深色遮罩：確保文字可讀 */
+  .hero-shade { position:absolute; inset:0; z-index:1; pointer-events:none;
+    background: radial-gradient(62% 52% at 50% 60%, rgba(6,19,31,.55), rgba(6,19,31,0) 100%),
+                linear-gradient(to bottom, rgba(10,31,51,.60), rgba(10,31,51,.50) 50%, rgba(6,19,31,.80)); }
+  .hero-inner { position:relative; z-index:2; min-height:100vh; min-height:100svh; display:flex; flex-direction:column;
+    align-items:center; padding: max(18px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom)); }
+  .brand { width:100%; max-width:1100px; display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+  .brand b { font-weight:500; letter-spacing:.2em; font-size:.95rem; }
+  .brand span { font-size:.68rem; letter-spacing:.32em; color: var(--copper); }
+  .hero-main { flex:1; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:0; padding-top:14px; }
+
+  .hero-main::before { content:''; position:absolute; left:50%; top:46%; bottom:0; width:min(92%, 620px); transform:translateX(-50%); z-index:-1; pointer-events:none; border-radius:28px;
+    background: radial-gradient(closest-side, rgba(6,19,31,.62), rgba(6,19,31,.3) 70%, rgba(6,19,31,0)); }
+  .hero-main { position:relative; }
+  .photo { position:relative; width:min(62vw, 260px); border-radius:14px; padding:5px;
+    background: linear-gradient(145deg, rgba(201,168,106,.85), rgba(201,168,106,.15) 40%, rgba(255,255,255,.25));
+    box-shadow: 0 24px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.06); }
+  .photo-in { border-radius:10px; overflow:hidden; background: linear-gradient(160deg,#1b4468,#0A1F33); min-height: 120px; }
+  .photo img { display:block; width:100%; height:auto; max-height: 42vh; max-height: 42svh; object-fit: contain; margin:0 auto; background: linear-gradient(160deg,#1b4468,#0A1F33); }
+  .photo.noimg .photo-in { aspect-ratio: 4/5; display:flex; align-items:center; justify-content:center; color:var(--copper); font-family:'Noto Serif TC',serif; font-size:2.4rem; letter-spacing:.1em; }
+  .photo.noimg img { display:none; }
+
+  .name { margin:20px 0 0; font-family:'Noto Serif TC',serif; font-weight:700; font-size: clamp(1.5rem, 6.4vw, 2.1rem); letter-spacing:.06em; text-shadow: 0 1px 2px rgba(6,19,31,.9), 0 2px 18px rgba(6,19,31,.95), 0 0 36px rgba(6,19,31,.8); }
+  .role { margin:6px 0 0; color: var(--copper); font-size: clamp(.9rem, 3.6vw, 1.05rem); letter-spacing:.14em; font-weight:500; text-shadow: 0 1px 2px rgba(6,19,31,1), 0 0 8px rgba(6,19,31,.95), 0 2px 16px rgba(6,19,31,.95), 0 0 32px rgba(6,19,31,.9); }
+  .rule { width:44px; height:1px; background: var(--copper); margin:18px auto; opacity:.8; }
+  .tagline { margin:0; font-family:'Noto Serif TC',serif; font-weight:500; line-height:1.5; letter-spacing:.06em;
+    font-size: clamp(1.3rem, 5.8vw, 2.4rem); text-shadow: 0 1px 2px rgba(6,19,31,.9), 0 2px 24px rgba(6,19,31,.95), 0 0 40px rgba(6,19,31,.8); }
+  .tagline span { display:block; }
+  .cta { margin-top:26px; display:flex; flex-wrap:wrap; gap:12px; justify-content:center; width:100%; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 26px; border-radius:999px;
+    font-size:.98rem; letter-spacing:.12em; text-decoration:none; transition: transform .25s ease, background .25s ease, box-shadow .25s ease; cursor:pointer; }
+  .btn-primary { background: var(--copper); color: var(--navy); font-weight:700; box-shadow: 0 8px 28px rgba(201,168,106,.28); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(201,168,106,.4); }
+  .btn-ghost { color:#fff; border:1px solid rgba(255,255,255,.4); background: rgba(10,31,51,.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .btn-ghost:hover { border-color: var(--copper); color: var(--copper); transform: translateY(-2px); }
+  .btn:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+  @media (max-width: 420px) { .btn { flex:1 1 100%; max-width: 320px; } }
+
+  @media (min-width: 900px) {
+    .hero-main { padding-top:0; }
+    .photo { width: 300px; }
+    .photo img { max-height: 46vh; max-height: 46svh; }
+    .name { font-size: 2.2rem; }
+  }
+  @media (max-height: 640px) and (orientation: landscape) { .photo { width: 150px; } .photo img { max-height: 36svh; } }
+
+  /* ───── Works 佔位 ───── */
+  .works { position:relative; padding: 88px 20px 96px; background: linear-gradient(180deg, var(--navy-2), var(--navy)); text-align:center; }
+  .works h2 { margin:0 0 28px; font-family:'Noto Serif TC',serif; font-size: clamp(1.6rem, 6vw, 2.2rem); letter-spacing:.14em; }
+  .works .blocks { max-width: 960px; margin: 0 auto; display:grid; gap:14px; grid-template-columns: 1fr; }
+  @media (min-width: 700px) { .works .blocks { grid-template-columns: repeat(3, 1fr); } }
+  .works .blk { aspect-ratio: 4/3; border-radius:10px; border:1px solid rgba(201,168,106,.25); }
+  .works .blk:nth-child(1) { background: linear-gradient(135deg,#1b4468,#0A1F33 60%, rgba(201,168,106,.35)); }
+  .works .blk:nth-child(2) { background: linear-gradient(160deg, rgba(201,168,106,.4), #12324f 55%, #0A1F33); }
+  .works .blk:nth-child(3) { background: linear-gradient(200deg,#2a5b85,#0A1F33 65%); }
+  .works p { margin:26px 0 0; color: rgba(255,255,255,.6); font-size:.9rem; letter-spacing:.2em; }
+  /* ───── 減少動態：不播影片，只顯示 poster ───── */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior:auto; }
+    .hero-bg video { display:none !important; }
+    .btn { transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="brand" data-in>
+      <b>友泰京玻璃工程</b>
+      <span>TC FEZ GLASS</span>
+    </div>
+
+    <main class="hero-main">
+      <div class="photo" data-in id="photoBox">
+        <div class="photo-in">
+          <img id="photo" src="https://benson.cardtaiwan.com/photo.jpg" alt="李柏融 Benson Lee" decoding="async" fetchpriority="high">
+        </div>
+      </div>
+      <h1 class="name" data-in>李柏融 Benson Lee</h1>
+      <p class="role" data-in>友泰京玻璃工程　執行長</p>
+      <div class="rule" data-in></div>
+      <p class="tagline" data-in><span>讓藝術融入玻璃，</span><span>讓隔熱成為空間美學</span></p>
+      <div class="cta" data-in>
+        <a class="btn btn-primary" href="https://line.me/ti/p/@fez86488989" target="_blank" rel="noopener">加 LINE 諮詢</a>
+        <a class="btn btn-ghost" href="#works">看作品案例</a>
+      </div>
+    </main>
+  </div>
+</header>
+
+<section class="works" id="works">
+  <h2>作品案例</h2>
+  <div class="blocks" aria-hidden="true"><div class="blk"></div><div class="blk"></div><div class="blk"></div></div>
+  <p>完整案例建置中</p>
+</section>
+<script>
+  /* 形象照缺圖 → 漸層色塊（不裁臉，只在載入失敗時啟用） */
+  (function () {
+    var img = document.getElementById('photo'), box = document.getElementById('photoBox');
+    img.addEventListener('error', function () { box.classList.add('noimg'); box.querySelector('.photo-in').textContent = '友泰京'; });
+  })();
+
+  /* ── Hero 背景影片：條件不符／失敗一律退回 poster 靜態圖 ── */
+  (function () {
+    var bg = document.getElementById('heroBg');
+    var nav = navigator, conn = nav.connection || {};
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var lite = conn.saveData === true ||
+               (nav.deviceMemory && nav.deviceMemory <= 2);
+    if (reduce || lite) return;                       // 只顯示 poster，不建立 video
+
+    var v = document.createElement('video');
+    v.setAttribute('autoplay', ''); v.setAttribute('loop', ''); v.setAttribute('playsinline', '');
+    v.setAttribute('webkit-playsinline', ''); v.setAttribute('preload', 'metadata');
+    v.setAttribute('poster', 'benson-hero-poster.jpg'); v.setAttribute('aria-hidden', 'true');
+    v.muted = true; v.defaultMuted = true; v.controls = false; v.disablePictureInPicture = true;
+    [['benson-hero.webm', 'video/webm'], ['benson-hero.mp4', 'video/mp4']].forEach(function (s) {
+      var el = document.createElement('source'); el.src = s[0]; el.type = s[1]; v.appendChild(el);
+    });
+
+    var done = false, timer;
+    function giveUp() {                               // 退回 poster
+      if (done) return; done = true; clearTimeout(timer);
+      try { v.pause(); } catch (e) {}
+      if (v.parentNode) v.parentNode.removeChild(v);
+    }
+    function ok() { if (done) return; done = true; clearTimeout(timer); v.classList.add('on'); }
+    v.addEventListener('error', giveUp, true);        // capture：<source> 的 error 不冒泡
+    v.addEventListener('canplay', function () {
+      var p = v.play(); if (p && p.catch) p.catch(giveUp);
+      ok();
+    });
+    timer = setTimeout(giveUp, 4000);
+    bg.appendChild(v);
+    var p0 = v.play(); if (p0 && p0.catch) p0.catch(function () {});
+  })();
+
+  /* 進場動畫（GSAP 缺席時內容照常可見） */
+  window.addEventListener('load', function () {
+    try {
+      if (!window.gsap) return;
+      if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      gsap.from('[data-in]', { opacity: 0, y: 18, duration: .9, ease: 'power2.out', stagger: .09, clearProps: 'all' });
+    } catch (e) {}
+  });
+</script>
+</body>
+</html>
